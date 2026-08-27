@@ -1,0 +1,25 @@
+# Spring Cloud Netflix Eureca Server 포트 
+server:
+  port: 8761  # Eureka Server 관례를 따름
+
+spring:
+  application:
+    name: discovery-service
+
+# Eureka Server
+eureka:
+  instance:
+    hostname: localhost #유레카 서버 호스트 이름은 로컬호스트이다. 
+  client: #유레카 클라이언트 설정 , 인스턴스에 맞추어서 작성  
+    # Eureka Server 자신은 관리 대상이 아님
+    register-with-eureka: false  # 유레카 서버에 등록 안 함
+    fetch-registry: false  # 유레카 서버로부터 정보 안 가져옴
+
+  server: #유레카 서버 설정 , 인스턴스에 맞추어서 작성 , 나는 클라이언트가 아니라는 설정을 해주어야 한다. 
+    # 자기 보존 모드 (안전 모드)
+    # 갑자기 서비스가 죽어도 대시보드에서 계속 UP 상태로 남겨 두는 것 (좀비 서버)
+    # 개발 시 false, 운영 시 true 권장
+    enable-self-preservation: false
+
+    # 종료 된 서비스를 3초 후 대시보드 목록에서 제거
+    eviction-interval-timer-in-ms: 3000

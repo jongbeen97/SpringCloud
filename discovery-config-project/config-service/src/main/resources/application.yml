@@ -1,0 +1,14 @@
+# Spring cloud config server port 설정 (관례상 8888)
+server:
+  port: 8888
+
+spring:
+  application: 
+    name: config-service
+    
+  cloud:
+    config: 
+      server: 
+        git:
+          uri: https://github.com/jongbeen97/my-config-repo.git
+          default-label: main

@@ -1,0 +1,43 @@
+server:
+  port: 0
+
+spring:
+  application:
+    name: user-service
+
+  config:
+    import:
+      - optional:configserver:http://localhost:8888/
+
+  cloud:
+    bus:
+      enabled: true
+      id: ${spring.application.name}:${server.port:0}:${random.value}
+    stream:
+      rabbit:
+        bindings:
+          springCloudBusInput:
+            consumer:
+              declareExchange: true
+              bindQueue: true
+              queueNameGroupOnly: false
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+    virtual-host: /
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "busrefresh,refresh,health"
